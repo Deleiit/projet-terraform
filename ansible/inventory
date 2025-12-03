@@ -1,0 +1,6 @@
+[front]
+vm-front-01 ansible_host=4.211.154.5 ansible_user=azureuser ansible_ssh_pass=P@ssw0rd1234! ansible_ssh_common_args='-o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no'
+vm-front-02 ansible_host=10.0.2.5 ansible_user=azureuser ansible_ssh_pass=P@ssw0rd1234! ansible_ssh_common_args='-o ProxyCommand="sshpass -p P@ssw0rd1234! ssh -W %h:%p -q azureuser@4.211.154.5 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no" -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no'
+
+[db]
+vm-db-01 ansible_host=10.0.1.10 ansible_user=azureuser ansible_ssh_pass=P@ssw0rd1234! ansible_ssh_common_args='-o ProxyCommand="sshpass -p P@ssw0rd1234! ssh -W %h:%p -q azureuser@4.211.154.5 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no" -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no'

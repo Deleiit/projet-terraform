@@ -1,0 +1,12 @@
+---
+- name: Configure Web Servers
+  hosts: front
+  become: yes
+  roles:
+    - web
+
+- name: Configure DB Server
+  hosts: db
+  become: yes
+  roles:
+    - db
